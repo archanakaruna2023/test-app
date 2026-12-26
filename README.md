@@ -1,10 +1,12 @@
 # Quiz CLI
 
+## Project Overview
+
 An interactive command-line quiz game for practicing JavaScript, Node.js, and general programming concepts. Choose a category and quiz length, answer multiple-choice questions, and review your score and any incorrect answers.
 
 > **Repository layout note:** The checked-in source files are currently at the repository root, but `index.js` imports modules from `src/` and loads question data from `data/`. As a result, the current checkout is not runnable as-is: `npm start` will fail to resolve those paths. See [Troubleshooting](#troubleshooting) for the expected layout and ways to resolve this mismatch.
 
-## Features
+## Key Features
 
 - Three built-in question categories: JavaScript Basics, Node.js Fundamentals, and General Programming.
 - Choose all questions or a shorter set of 3 or 5 when that length is available.
@@ -15,7 +17,7 @@ An interactive command-line quiz game for practicing JavaScript, Node.js, and ge
 - Option to play another round.
 - Terminal styling using ANSI escape codes, with no color-library dependency.
 
-## Technologies
+## Technologies Used
 
 - JavaScript with ECMAScript modules (`"type": "module"`).
 - Node.js built-in modules: `node:fs/promises`, `node:url`, `node:path`, `node:readline`.
@@ -132,7 +134,7 @@ test-app/
 
 `.DS_Store` and `test-app.zip` are present in the repository, but are not read by the application code described here. The expected `src/` and `data/` directories are not present in the current listing; this is the path mismatch described above.
 
-## Important files
+## Detailed File Descriptions
 
 - **`package.json`** — Declares the package as `quiz-cli` version `1.0.0`, enables ES modules, specifies Node.js `>=18.0.0`, and provides `start` and `test` scripts. It declares the project license as MIT and lists no dependencies.
 - **`index.js`** — Application entry point. Loads the question JSON, displays the welcome banner, prompts for category and quiz size, runs the quiz loop, offers replay, and handles top-level errors. It currently expects the other modules under `src/` and question data under `data/`.
@@ -154,7 +156,7 @@ test-app/
 
 In the supplied question data, all three categories contain five questions. The `answer` field is a zero-based index into `options`, while the interactive menu numbers choices starting at 1.
 
-## Configuration and adding questions
+## Configuration
 
 There are no environment variables or external configuration files. Quiz content is configured in `questions.json`:
 
@@ -164,7 +166,7 @@ There are no environment variables or external configuration files. Quiz content
 
 When adding questions, ensure `answer` points to an existing option using zero-based indexing. If a category contains fewer than 3 or 5 questions, the corresponding shortened quiz option is hidden automatically. The entry point currently reads this file from `data/questions.json`.
 
-## Testing
+## Testing Instructions
 
 Run the configured test command with:
 
@@ -203,7 +205,7 @@ The color helpers emit ANSI escape codes and the interface includes Unicode char
 
 The `test` script runs Node's test runner, but no test files are currently listed. Add test files before expecting project-specific test coverage.
 
-## Contributing
+## Contribution Guidelines
 
 Contributions are welcome. A practical workflow is:
 
@@ -214,6 +216,6 @@ Contributions are welcome. A practical workflow is:
 5. Run `npm test` and verify the interactive application manually after resolving the current file-layout mismatch.
 6. Open a pull request describing the change and any verification performed.
 
-## License
+## License Information
 
 `package.json` declares the project as licensed under the **MIT License**. A separate `LICENSE` file was not present in the repository listing, so consult the repository owner or add the MIT license text before relying on or redistributing the project under that license.
